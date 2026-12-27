@@ -1,0 +1,78 @@
+{
+ "shirts0": {
+  "name": "Sunday oversized",
+  "price": 712
+ },
+ "shirts1": {
+  "name": "Office formal",
+  "price": 1450
+ },
+ "shirts2": {
+  "name": "Court polo",
+  "price": 1012
+ },
+ "shirts3": {
+  "name": "Winter flannel",
+  "price": 1521
+ },
+ "pants0": {
+  "name": "Wide leg baggy",
+  "price": 712
+ },
+ "pants1": {
+  "name": "Retro flare bootcut",
+  "price": 1450
+ },
+ "pants2": {
+  "name": "Utility cargo",
+  "price": 1012
+ },
+ "pants3": {
+  "name": "Everyday straight",
+  "price": 1521
+ },
+ "shoes0": {
+  "name": "Street sneakers",
+  "price": 712
+ },
+ "shoes1": {
+  "name": "Penny loafers",
+  "price": 1450
+ },
+ "shoes2": {
+  "name": "Trail boots",
+  "price": 1012
+ },
+ "shoes3": {
+  "name": "Beach sandals",
+  "price": 1521
+ },
+ "thrifts0": {
+  "name": "Found bomber jackets",
+  "price": 712
+ },
+ "thrifts1": {
+  "name": "Washed denim",
+  "price": 1450
+ },
+ "thrifts2": {
+  "name": "Old-school vintage tees",
+  "price": 1012
+ },
+ "accessories0": {
+  "name": "Dad caps",
+  "price": 712
+ },
+ "accessories1": {
+  "name": "Tote bags",
+  "price": 1450
+ },
+ "accessories2": {
+  "name": "Leather belts",
+  "price": 1012
+ },
+ "accessories3": {
+  "name": "Classic watches",
+  "price": 1521
+ }
+}

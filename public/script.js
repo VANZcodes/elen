@@ -2,7 +2,7 @@ const CATS={shirts:['Shirts',['Oversized','Formal','Polo','Flannel'],'#F1F1EF'],
 const names={shirts:['Sunday','Office','Court','Winter'],pants:['Wide leg','Retro flare','Utility','Everyday'],shoes:['Street','Penny','Trail','Beach'],thrifts:['Found bomber','Washed','Old-school'],accessories:['Dad','Tote','Leather','Classic']};
 const seed=[];Object.entries(CATS).forEach(([c,v])=>v[1].forEach((s,i)=>seed.push({id:c+i,cat:c,sub:s,name:names[c][i]+' '+s.toLowerCase(),price:[890,1450,1190,1690][i],off:[20,0,15,10][i],img:''})));
 const load=(k,d)=>{try{return JSON.parse(localStorage.getItem('m_'+k))??d}catch(e){return d}};
-const save=(k,v)=>{try{localStorage.setItem('m_'+k,JSON.stringify(v));return true}catch(e){return false}};
+let save=(k,v)=>{try{localStorage.setItem('m_'+k,JSON.stringify(v));return true}catch(e){return false}};
 let products=load('products',seed),cart=load('cart',{}),users=load('users',{}),orders=load('orders',[]),me=load('me',null),bkash=load('bkash',''),sub='All',admin=false;
 const $=id=>document.getElementById(id),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const tk=n=>'৳'+n.toLocaleString('en-IN'),cost=p=>Math.round(p.price*(1-p.off/100)),find=id=>products.find(p=>p.id===String(id).split('~')[0]);
@@ -80,7 +80,7 @@ try{const im=await createImageBitmap(file),k=Math.min(1,(id[0]==='@'?1400:700)/M
 document.addEventListener('change',e=>{if(e.target.id==='pay'){const on=e.target.value==='bKash';$('bk').hidden=!on;$('bk').querySelector('input').required=on}});
 document.addEventListener('submit',async e=>{e.preventDefault();const f=e.target,v=Object.fromEntries(new FormData(f));
 if(f.dataset.edit){if(!admin)return;const p=find(f.dataset.edit),name=v.name.trim(),price=+v.price,sale=+v.sale;if(!name||!(price>0)||!(sale>0)||sale>price)return toast('Enter a name, and a discounted price no higher than the original');Object.assign(p,{name,price,off:(1-sale/price)*100});toast(save('products',products)?'Changes saved':'Storage is full, so changes won’t be kept');render();return}
-if(f.id==='auth'){const k=v.email.trim().toLowerCase();if(k==='admin'){if(v.password!=='laila')return toast('Wrong password');admin=true;me=null;save('me',me);location.hash='admin';render();return}if(!k.includes('@'))return toast('Enter a valid email');let pw=v.password;try{pw=[...new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(k+pw)))].join('.')}catch(x){}
+if(f.id==='auth'){const k=v.email.trim().toLowerCase();if(k==='admin')return;if(!k.includes('@'))return toast('Enter a valid email');let pw=v.password;try{pw=[...new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(k+pw)))].join('.')}catch(x){}
 if(e.submitter&&e.submitter.value==='up'){if(users[k])return toast('That email already has an account');if(!v.name)return toast('Enter your name');users[k]={name:v.name,pw};save('users',users)}else if(!users[k]||users[k].pw!==pw)return toast('Email or password is wrong');me=k;save('me',me)}
 if(f.id==='order'){const no='E'+Date.now().toString().slice(-6);orders.unshift({no,user:me,name:v.name,phone:v.phone,address:v.address,pay:v.pay,trx:v.pay==='bKash'?v.trx:'',total:total(),items:items().map(([id,q])=>find(id).name+vlabel(id)+' × '+q).join(', '),status:'Pending'});save('orders',orders);cart={};save('cart',cart);render();$('main').innerHTML=`<div class="wrap"><h1>Order placed</h1><p>Your order number is ${no}.</p></div>`;return}
 if(f.id==='bkf'){bkash=v.n.trim();save('bkash',bkash);toast('Number saved')}

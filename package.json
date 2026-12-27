@@ -5,11 +5,11 @@
   "start": "node --env-file=.env server.js"
  },
  "engines": {
-  "node": ">=20.6"
+  "node": ">=22.13"
  },
  "dependencies": {
   "express": "^4.21.2",
   "express-rate-limit": "^7.5.0",
-  "nodemailer": "^7.0.0"
+  "nodemailer": "10.6.6"
  }
 }

@@ -19,7 +19,7 @@ document.addEventListener('submit', async e => {
   if (!server) { try { server = (await (await fetch('/api/health')).json()).ok === true; } catch (err) {} }
   if (!server) return toast('Order server not found. Run npm start and open http://localhost:3000');
   const f = Object.fromEntries(new FormData(form)), btn = form.querySelector('.btn.go');
-  const items = Object.entries(cart).map(([k, qty]) => ({ id: k.split('~')[0], qty, option: vlabel(k).trim() }));
+  const items = Object.entries(cart).map(([k, qty]) => ({ key: k, qty }));
   btn.disabled = true;
   try {
     const r = await fetch(f.pay === 'bkash' ? '/api/bkash/create' : '/api/order/cod', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ items, name: f.name, phone: f.phone, address: f.address, email: f.email }) });
